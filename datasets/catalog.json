@@ -1,0 +1,31 @@
+[
+  {
+    "id": "synthetic-a-share-daily",
+    "title": "合成 A 股日线样例",
+    "description": "虚构 OHLCV，用于演示 A 股日线格式。",
+    "source": "本项目生成",
+    "rights": "CC0-1.0",
+    "schema": "datasets/a-share-daily.md",
+    "access": {
+      "method": "repository-file",
+      "path": "examples/synthetic-a-share-daily.csv"
+    },
+    "format": "csv",
+    "version": "0.1.0",
+    "coverage": { "start": "2024-01-02", "end": "2024-01-08", "rows": 5 }
+  },
+  {
+    "id": "tushare-a-share-daily",
+    "title": "Tushare A 股日线",
+    "description": "未复权日线，由用户选择标的和日期区间后通过官方接口下载。",
+    "source": "https://tushare.pro/document/2?doc_id=27",
+    "rights": "数据使用条件以 Tushare 为准",
+    "schema": "datasets/a-share-daily.md",
+    "access": {
+      "method": "provider-api",
+      "script": "scripts/fetch_tushare_daily.py",
+      "credential_env": "TUSHARE_TOKEN"
+    },
+    "format": "csv"
+  }
+]
