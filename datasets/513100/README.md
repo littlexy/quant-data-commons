@@ -10,10 +10,10 @@
 | 字段 | 含义 |
 | --- | --- |
 | date | 日期，YYYY-MM-DD |
-| symbol |
+| symbol |标的代码｜
 | open_cny | 不复权开盘价，元 |
 | close_cny | 不复权收盘价，元 |
-| close_premium_pct | (收盘价 ÷ 同日单位净值 − 1) × 100，单位为 % |
+| close_premium_pct | 溢价率，(收盘价 ÷ 同日单位净值 − 1) × 100，单位为 % |
 | turnover_pct | 当日成交份额 ÷ 同日场内基金份额 × 100，单位为 % |
 | event | 分红、拆分或其他，无事件时留空，同日多种事件用 \| 分隔 |
 
