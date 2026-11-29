@@ -9,7 +9,7 @@
 | 数据 | 获取方式 | 内容 |
 | --- | --- | --- |
 | 合成 A 股日线样例 | 打开 [CSV](examples/synthetic-a-share-daily.csv)，点 **Download raw file** | 5 条虚构记录，演示字段和读取方法 |
-| Tushare A 股日线 | 按下面的命令用自己的 Tushare Token 下载 | 真实、未复权日 K 线，按股票代码和日期区间获取 |
+| Tushare A 股日线 | [查看获取步骤](docs/tushare-daily.md)，使用自己的 Tushare Token | 真实、未复权日 K 线，按股票代码和日期区间获取 |
 | 社区整理后的数据 | 从仓库首页 **Releases** 选择数据版本，再点 **Assets** 下载 | [数据目录](datasets/catalog.json)记录数据的来源、覆盖区间、获取方式和版本。当前首版提供合成样例及 Tushare 下载脚本 |
 
 Python 3.10+。可以用标准库读取样例：
@@ -17,17 +17,6 @@ Python 3.10+。可以用标准库读取样例：
 ```bash
 python -c "import csv; print(list(csv.DictReader(open('examples/synthetic-a-share-daily.csv', encoding='utf-8'))))"
 ```
-
-### 从 Tushare 下载真实日线
-
-[Tushare 官方 daily 文档](https://tushare.pro/document/2?doc_id=27)列出最低 120 积分可免费试用。注册后请在自己的终端环境中设置 `TUSHARE_TOKEN`，或运行脚本后在隐藏输入提示中输入 Token。PowerShell 使用同一条单行命令。
-
-```bash
-python -m pip install -r requirements.txt
-python scripts/fetch_tushare_daily.py --code 000001.SZ --start 2024-01-01 --end 2024-01-31 --output data/000001.SZ.csv
-```
-
-脚本使用官方 Python SDK，输出 [统一的日线字段](datasets/a-share-daily.md)，按交易日升序排列。接口提供未复权价格，停牌期可能没有记录。真实行情由用户直接向 Tushare 获取，公开下载演示使用合成样例。行情的访问条件和分享权限由来源方确定。
 
 ## 怎么贡献
 
